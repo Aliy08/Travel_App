@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../home/popular_destination_slider.dart';
-import '../details/detail_screen.dart';
+import '../home/recommended_destination_list.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
           SafeArea(
             bottom: false,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -101,7 +101,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 20),
 
                     // ===== SEARCH BAR =====
                     Container(
@@ -123,7 +123,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 27),
 
                     // ===== POPULAR DESTINATION TITLE =====
                     Row(
@@ -138,10 +138,10 @@ class HomeScreen extends StatelessWidget {
                         ),
                         InkWell(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const DetailScreen(),
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Coming soon 🚀'),
+                                duration: Duration(seconds: 1),
                               ),
                             );
                           },
@@ -158,6 +158,23 @@ class HomeScreen extends StatelessWidget {
 
                     const SizedBox(height: 8),
                     const PopularDestinationSlider(),
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const PopularDestinationSlider(),
+                        const SizedBox(height: 24),
+                        const Text(
+                          'Recommended Destination',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const RecommendedDestinationList(),
+                      ],
+                    )
                   ],
                 ),
               ),
